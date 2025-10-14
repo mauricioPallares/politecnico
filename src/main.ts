@@ -6,14 +6,12 @@ import { AppModule } from './app.module';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Configurar ValidationPipe globalmente
   app.useGlobalPipes(new ValidationPipe({
     whitelist: true,
     forbidNonWhitelisted: true,
     transform: true,
   }));
 
-  // Configurar Swagger
   const config = new DocumentBuilder()
     .setTitle('NestJS CRUD API con Firebase Firestore')
     .setDescription('API REST para gestión de usuarios y libros con Firebase Firestore. Incluye funcionalidades de CRUD completo y carga masiva desde archivos CSV.')

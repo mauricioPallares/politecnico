@@ -2,7 +2,7 @@ import { PartialType, OmitType } from '@nestjs/mapped-types';
 import { ApiProperty } from '@nestjs/swagger';
 import { CreateBookDto } from './create-book.dto';
 
-// Omitimos el ISBN ya que es el ID del documento y no debe ser actualizable
+
 export class UpdateBookDto extends PartialType(OmitType(CreateBookDto, ['isbn'] as const)) {
   @ApiProperty({ 
     description: 'Título del libro (opcional para actualización)', 

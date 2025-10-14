@@ -16,7 +16,7 @@ export class BooksService {
 
   async create(createBookDto: CreateBookDto): Promise<Book> {
     try {
-      // Verificar si el libro con este ISBN ya existe
+      
       const existingBook = await this.findByIsbn(createBookDto.isbn);
       if (existingBook) {
         throw new ConflictException(`Book with ISBN ${createBookDto.isbn} already exists`);
@@ -28,7 +28,7 @@ export class BooksService {
         updatedAt: new Date().toISOString(),
       };
 
-      // Usar el ISBN como ID del documento
+      
       await this.firebaseService.createDocument(
         this.collectionName,
         bookData,
@@ -63,7 +63,7 @@ export class BooksService {
         .pipe(csv())
         .on('data', (data: CsvRow) => {
           rowCount++;
-          const currentRow = rowCount; // capturar índice
+          const currentRow = rowCount; 
 
           const rowPromise = (async () => {
             try {
@@ -86,11 +86,11 @@ export class BooksService {
                 return;
               }
 
-              // Intentar crear libro
+              
               const book = await this.create(bookDto);
               results.push(book);
             } catch (error: any) {
-              // Limitar datos expuestos en error a solo titulo e isbn
+              
               const limitedData = {
                 titulo: (data?.titulo || '').trim()
               };
@@ -151,10 +151,10 @@ export class BooksService {
     if (!dateString) return new Date().toISOString();
     
     try {
-      // Intentar parsear diferentes formatos de fecha
+      
       const date = new Date(dateString);
       if (isNaN(date.getTime())) {
-        // Si no se puede parsear, usar fecha actual
+        
         return new Date().toISOString();
       }
       return date.toISOString();
@@ -206,7 +206,7 @@ export class BooksService {
 
   async update(isbn: string, updateBookDto: UpdateBookDto): Promise<Book> {
     try {
-      // Verificar que el libro existe
+      
       await this.findOne(isbn);
 
       const updateData = {
@@ -220,7 +220,7 @@ export class BooksService {
         updateData,
       );
 
-      // Retornar el libro actualizado
+      
       return await this.findOne(isbn);
     } catch (error) {
       if (error instanceof NotFoundException) {
@@ -232,7 +232,7 @@ export class BooksService {
 
   async remove(isbn: string): Promise<void> {
     try {
-      // Verificar que el libro existe antes de eliminarlo
+      
       await this.findOne(isbn);
 
       await this.firebaseService.deleteDocument(this.collectionName, isbn);

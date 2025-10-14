@@ -80,7 +80,7 @@ export class CreateBookDto {
   })
   @IsNotEmpty()
   @IsString()
-  // @IsISBN() // Descomentamos si queremos validación estricta de ISBN
+  
   isbn: string;
 
   @ApiProperty({ 

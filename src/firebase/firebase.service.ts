@@ -7,7 +7,7 @@ export class FirebaseService {
   private readonly firestore: admin.firestore.Firestore;
 
   constructor(private configService: ConfigService) {
-    // Inicializar Firebase Admin SDK
+    
     if (!admin.apps.length) {
       const serviceAccount = {
         projectId: this.configService.get<string>('FIREBASE_PROJECT_ID'),
@@ -30,17 +30,17 @@ export class FirebaseService {
     return this.firestore;
   }
 
-  // Métodos de utilidad para operaciones comunes
+  
 
   private convertTimestamps(value: any): any {
     if (value === null || value === undefined) return value;
 
-    // Firestore Timestamp instance
+    
     if (value instanceof admin.firestore.Timestamp) {
       return value.toDate().toISOString();
     }
 
-    // Plain object potentially containing timestamps
+    
     if (typeof value === 'object' && !Array.isArray(value)) {
       const result: Record<string, any> = {};
       for (const [k, v] of Object.entries(value)) {
@@ -49,7 +49,7 @@ export class FirebaseService {
       return result;
     }
 
-    // Array of potential timestamps
+    
     if (Array.isArray(value)) {
       return value.map((item) => this.convertTimestamps(item));
     }

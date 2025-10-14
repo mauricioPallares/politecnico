@@ -1,11 +1,11 @@
 export interface Book {
-  isbn: string; // ID del documento en Firestore
+  isbn: string; 
   titulo: string;
   autor: string;
   año_publicacion: number;
   editorial: string;
   ejemplares_disponibles: number;
-  fecha_adquisicion: string; // ISO date string
+  fecha_adquisicion: string; 
   genero: string;
   numero_paginas: number;
   prestado: boolean;
