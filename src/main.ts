@@ -13,10 +13,10 @@ async function bootstrap() {
   }));
 
   const config = new DocumentBuilder()
-    .setTitle('NestJS CRUD API con Firebase Firestore')
-    .setDescription('API REST para gestión de usuarios y libros con Firebase Firestore. Incluye funcionalidades de CRUD completo y carga masiva desde archivos CSV.')
+    .setTitle('Actividad Universitaria - Carga CSV a Firestore')
+    .setDescription('API que permite: (1) cargar un archivo CSV, (2) tomar sus campos y almacenarlos en Firebase Firestore usando el ISBN como ID, y (3) buscar, editar y eliminar registros posteriormente.')
     .setVersion('1.0')
-    .addTag('books', 'Operaciones relacionadas con libros')
+    .addTag('books', 'Operaciones sobre libros cargados desde CSV y gestionables (CRUD)')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

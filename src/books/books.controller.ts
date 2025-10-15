@@ -48,8 +48,8 @@ export class BooksController {
   @Post()
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({ 
-    summary: 'Crear un nuevo libro', 
-    description: 'Crea un nuevo libro en la base de datos. El ISBN debe ser único.' 
+    summary: 'Crear libro individual', 
+    description: 'Crea un nuevo libro en Firestore. El ISBN actúa como identificador único (ID del documento).' 
   })
   @ApiCreatedResponse({ 
     description: 'Libro creado exitosamente',
@@ -69,8 +69,8 @@ export class BooksController {
   @HttpCode(HttpStatus.CREATED)
   @UseInterceptors(FileInterceptor('file'))
   @ApiOperation({ 
-    summary: 'Cargar libros desde archivo CSV', 
-    description: 'Permite cargar múltiples libros desde un archivo CSV. Retorna un reporte detallado del proceso.' 
+    summary: 'Carga masiva desde CSV', 
+    description: 'Lee un archivo CSV subido, toma sus campos válidos, crea los libros en Firestore (ISBN como ID) y devuelve un reporte (total, éxitos, fallos, tasa de error).' 
   })
   @ApiConsumes('multipart/form-data')
   @ApiBody({
@@ -135,8 +135,8 @@ export class BooksController {
 
   @Get()
   @ApiOperation({ 
-    summary: 'Obtener todos los libros', 
-    description: 'Retorna una lista de todos los libros. Opcionalmente permite búsqueda por término.' 
+    summary: 'Listar / buscar libros', 
+    description: 'Lista todos los libros o permite buscar por título, autor, género, editorial o ISBN usando el parámetro ?search.' 
   })
   @ApiQuery({ 
     name: 'search', 
@@ -157,8 +157,8 @@ export class BooksController {
 
   @Get('available')
   @ApiOperation({ 
-    summary: 'Obtener libros disponibles', 
-    description: 'Retorna todos los libros que no están prestados actualmente.' 
+    summary: 'Filtrar libros disponibles', 
+    description: 'Lista los libros que no están prestados (prestado = false).' 
   })
   @ApiOkResponse({ 
     description: 'Lista de libros disponibles',
@@ -170,8 +170,8 @@ export class BooksController {
 
   @Get('borrowed')
   @ApiOperation({ 
-    summary: 'Obtener libros prestados', 
-    description: 'Retorna todos los libros que están prestados actualmente.' 
+    summary: 'Filtrar libros prestados', 
+    description: 'Lista los libros que actualmente están prestados (prestado = true).' 
   })
   @ApiOkResponse({ 
     description: 'Lista de libros prestados',
@@ -183,8 +183,8 @@ export class BooksController {
 
   @Get('genre/:genre')
   @ApiOperation({ 
-    summary: 'Obtener libros por género', 
-    description: 'Retorna todos los libros de un género específico.' 
+    summary: 'Filtrar por género', 
+    description: 'Retorna los libros pertenecientes a un género específico.' 
   })
   @ApiParam({ 
     name: 'genre', 
@@ -201,8 +201,8 @@ export class BooksController {
 
   @Get('author/:author')
   @ApiOperation({ 
-    summary: 'Obtener libros por autor', 
-    description: 'Retorna todos los libros de un autor específico.' 
+    summary: 'Filtrar por autor', 
+    description: 'Retorna los libros de un autor específico.' 
   })
   @ApiParam({ 
     name: 'author', 
@@ -219,8 +219,8 @@ export class BooksController {
 
   @Get(':isbn')
   @ApiOperation({ 
-    summary: 'Obtener libro por ISBN', 
-    description: 'Retorna un libro específico utilizando su ISBN como identificador.' 
+    summary: 'Consultar libro por ISBN', 
+    description: 'Obtiene un libro específico usando su ISBN (ID del documento).' 
   })
   @ApiParam({ 
     name: 'isbn', 
@@ -240,8 +240,8 @@ export class BooksController {
 
   @Patch(':isbn')
   @ApiOperation({ 
-    summary: 'Actualizar libro', 
-    description: 'Actualiza los datos de un libro existente. No se puede cambiar el ISBN.' 
+    summary: 'Editar libro', 
+    description: 'Edita los campos de un libro existente. El ISBN no se puede modificar.' 
   })
   @ApiParam({ 
     name: 'isbn', 
@@ -269,7 +269,7 @@ export class BooksController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ 
     summary: 'Eliminar libro', 
-    description: 'Elimina un libro de la base de datos utilizando su ISBN.' 
+    description: 'Elimina un libro existente identificado por su ISBN.' 
   })
   @ApiParam({ 
     name: 'isbn', 

@@ -1,21 +1,28 @@
-# NestJS CRUD API con Firebase Firestore
+# Actividad Universitaria: Carga de CSV a Firebase Firestore con NestJS
 
-Una API REST completa construida con NestJS y Firebase Firestore que implementa operaciones CRUD (Create, Read, Update, Delete) para la gestión de usuarios.
+Este proyecto corresponde a la actividad sumativa de la unidad 4 :
 
-## 🚀 Características
+> "Lea un archivo CSV cargado en la plataforma, tome los campos que existen dentro de dicho archivo para luego cargarlos al Firebase; adicionalmente, una vez cargados los archivos, el usuario puede buscar un registro de la base de datos por medio del programa, puede editar datos y eliminar registros a través del programa creado." 
 
-- ✅ **CRUD completo** para usuarios y libros
-- ✅ **Carga masiva de libros** desde archivos CSV
-- ✅ **Documentación Swagger** interactiva y completa
-- ✅ **Validación de datos** con class-validator  
-- ✅ **Integración con Firestore** de Firebase
-- ✅ **Arquitectura modular** siguiendo los principios de NestJS
-- ✅ **Manejo de errores** centralizado
-- ✅ **Búsqueda avanzada** de usuarios y libros
-- ✅ **Validación de emails únicos** y ISBNs únicos
-- ✅ **Filtros por género, autor, disponibilidad** de libros
+La solución implementa una API REST con NestJS que:
+1. Permite cargar un archivo CSV con registros de libros.
+2. Almacena cada registro en Firebase Firestore (usando el ISBN como ID del documento).
+3. Expone endpoints para listar, buscar, editar y eliminar libros.
+4. Provee documentación interactiva (Swagger) para facilitar pruebas y validación.
 
-## 🛠️ Tecnologías utilizadas
+## 🚀 Características Principales
+
+- ✅ Carga de un archivo **CSV** y persistencia de sus registros en **Firebase Firestore**
+- ✅ **CRUD completo** sobre los registros cargados (libros)
+- ✅ **Búsqueda textual** (título, autor, género, editorial, ISBN)
+- ✅ **Filtros** por autor, género, disponibilidad (prestado / no prestado)
+- ✅ **Edición y eliminación** de registros individuales
+- ✅ **Documentación Swagger** adaptada al enunciado de la actividad
+- ✅ **Validación de datos** (tipos, requeridos, formatos y rangos)
+- ✅ **Reporte detallado** post-carga (éxitos, fallos, tasa de error)
+- ✅ Manejo de errores claro y mensajes comprensibles
+
+## 🛠️ Tecnologías Utilizadas
 
 - **NestJS** - Framework de Node.js
 - **TypeScript** - Lenguaje de programación
@@ -40,7 +47,7 @@ Una API REST completa construida con NestJS y Firebase Firestore que implementa 
 5. Genera una nueva clave privada (descarga el archivo JSON)
 6. Copia las credenciales al archivo `.env`
 
-## 🚀 Instalación y configuración
+## 🚀 Instalación y Configuración
 
 ```bash
 # Instalar dependencias
@@ -67,7 +74,7 @@ FIREBASE_CLIENT_EMAIL=tu-service-account@tu-proyecto.iam.gserviceaccount.com
 NODE_ENV=development
 ```
 
-## 🏃‍♂️ Ejecutar la aplicación
+## 🏃‍♂️ Ejecutar la Aplicación
 
 ```bash
 # Desarrollo
@@ -82,7 +89,7 @@ La aplicación estará disponible en:
 - **API**: `http://localhost:3000`
 - **Swagger UI**: `http://localhost:3000/api`
 
-## 📚 Documentación de la API
+## 📚 Documentación de la API (Swagger)
 
 ### Swagger UI
 La documentación interactiva de la API está disponible en `http://localhost:3000/api` una vez que la aplicación esté ejecutándose. Swagger UI proporciona:
@@ -92,21 +99,7 @@ La documentación interactiva de la API está disponible en `http://localhost:30
 - 📝 **Esquemas de datos** detallados con ejemplos
 - 🔍 **Validaciones** y tipos de respuesta esperados
 
-### Endpoints disponibles
-
-#### Usuarios
-
-| Método | Endpoint | Descripción |
-|--------|----------|-------------|
-| POST   | `/users` | Crear un nuevo usuario |
-| GET    | `/users` | Obtener todos los usuarios |
-| GET    | `/users?search=term` | Buscar usuarios |
-| GET    | `/users/:id` | Obtener usuario por ID |
-| GET    | `/users/email/:email` | Obtener usuario por email |
-| PATCH  | `/users/:id` | Actualizar usuario |
-| DELETE | `/users/:id` | Eliminar usuario |
-
-#### Libros
+### Endpoints Disponibles (Libros)
 
 | Método | Endpoint | Descripción |
 |--------|----------|-------------|
@@ -122,41 +115,9 @@ La documentación interactiva de la API está disponible en `http://localhost:30
 | PATCH  | `/books/:isbn` | Actualizar libro |
 | DELETE | `/books/:isbn` | Eliminar libro |
 
-### Ejemplos de uso
+### Ejemplos de Uso
 
-#### Crear usuario
-```bash
-curl -X POST http://localhost:3000/users \
-  -H "Content-Type: application/json" \
-  -d '{
-    "firstName": "Juan",
-    "lastName": "Pérez", 
-    "email": "juan@ejemplo.com",
-    "phone": "+1234567890",
-    "birthDate": "1990-01-15"
-  }'
-```
-
-#### Obtener todos los usuarios
-```bash
-curl http://localhost:3000/users
-```
-
-#### Buscar usuarios
-```bash
-curl http://localhost:3000/users?search=juan
-```
-
-#### Actualizar usuario
-```bash
-curl -X PATCH http://localhost:3000/users/{user-id} \
-  -H "Content-Type: application/json" \
-  -d '{
-    "firstName": "Juan Carlos"
-  }'
-```
-
-#### Crear libro
+#### 1. Cargar (crear) un libro manualmente
 ```bash
 curl -X POST http://localhost:3000/books \
   -H "Content-Type: application/json" \
@@ -174,56 +135,31 @@ curl -X POST http://localhost:3000/books \
   }'
 ```
 
-#### Cargar libros desde CSV
+#### 2. Cargar múltiples libros desde un archivo CSV
 ```bash
 curl -X POST http://localhost:3000/books/upload-csv \
   -H "Content-Type: multipart/form-data" \
   -F "file=@libros.csv"
 ```
 
-#### Buscar libros
+#### 3. Buscar libros
 ```bash
 curl http://localhost:3000/books?search=Harper
 ```
 
-#### Obtener libros disponibles
+#### 4. Obtener libros disponibles
 ```bash
 curl http://localhost:3000/books/available
 ```
 
-#### Obtener libros por género
+#### 5. Obtener libros por género
 ```bash
 curl http://localhost:3000/books/genre/Drama%20social
 ```
 
-### Modelo de datos
+## 🧱 Modelo de Datos
 
-#### CreateUserDto
-```typescript
-{
-  firstName: string;        // Requerido
-  lastName: string;         // Requerido  
-  email: string;           // Requerido, debe ser email válido
-  phone?: string;          // Opcional
-  birthDate?: string;      // Opcional, formato ISO date
-}
-```
-
-#### User Response
-```typescript
-{
-  id: string;
-  firstName: string;
-  lastName: string;
-  email: string;
-  phone?: string;
-  birthDate?: string;
-  createdAt: string;
-  updatedAt: string;
-}
-```
-
-#### CreateBookDto
+### CreateBookDto
 ```typescript
 {
   titulo: string;                    // Requerido
@@ -239,7 +175,7 @@ curl http://localhost:3000/books/genre/Drama%20social
 }
 ```
 
-#### Book Response
+### Book Response
 ```typescript
 {
   isbn: string;                      // ID del documento
@@ -257,13 +193,13 @@ curl http://localhost:3000/books/genre/Drama%20social
 }
 ```
 
-#### Formato CSV para libros
+### Formato CSV para Libros
 ```csv
 titulo,autor,año_publicacion,editorial,ejemplares_disponibles,fecha_adquisicion,genero,isbn,numero_paginas,prestado
 "Matar a un ruiseñor","Harper Lee",1960,"HarperCollins",4,"2023-12-03T05:00:00.845Z","Drama social","978-0-06-112008-4",281,false
 ```
 
-## 🏗️ Estructura del proyecto
+## 🏗️ Estructura del Proyecto
 
 ```
 src/
@@ -294,32 +230,17 @@ src/
 └── main.ts
 ```
 
-## 🔍 Testing
 
-```bash
-# Tests unitarios
-npm run test
 
-# Tests e2e  
-npm run test:e2e
+## ✅ Resumen 
 
-# Cobertura de tests
-npm run test:cov
-```
+| Requisito  | Implementación |
+|-------------------------|----------------|
+| Leer archivo CSV cargado | Endpoint POST `/books/upload-csv` con parsing y validación fila a fila |
+| Tomar campos del archivo | Mapeo automático a `CreateBookDto` (transformCsvRowToCreateBookDto) |
+| Cargar registros a Firebase | Firestore via `FirebaseService` usando ISBN como ID |
+| Buscar registros | GET `/books?search=term` (búsqueda por múltiples campos) |
+| Editar registros | PATCH `/books/:isbn` |
+| Eliminar registros | DELETE `/books/:isbn` |
+| Retroalimentación de carga | Resumen: total, success, failed, errorRate + detalle de errores |
 
-## 🛡️ Validaciones y errores
-
-La API incluye validaciones automáticas y manejo de errores:
-
-- **400 Bad Request**: Datos de entrada inválidos
-- **404 Not Found**: Usuario no encontrado
-- **409 Conflict**: Email duplicado
-- **500 Internal Server Error**: Error del servidor
-
-## 📝 Licencia
-
-Este proyecto está bajo la Licencia MIT.
-
----
-
-⭐ ¡Dale una estrella al proyecto si te resultó útil!
