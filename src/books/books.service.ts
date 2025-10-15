@@ -209,8 +209,19 @@ export class BooksService {
       
       await this.findOne(isbn);
 
+      const sanitized: Record<string, any> = {};
+      Object.entries(updateBookDto).forEach(([key, value]) => {
+        if (value !== undefined) {
+          sanitized[key] = value;
+        }
+      });
+
+      if (Object.keys(sanitized).length === 0) {
+        return await this.findOne(isbn);
+      }
+
       const updateData = {
-        ...updateBookDto,
+        ...sanitized,
         updatedAt: new Date().toISOString(),
       };
 

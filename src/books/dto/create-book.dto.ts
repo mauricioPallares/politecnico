@@ -36,7 +36,7 @@ export class CreateBookDto {
   @IsNotEmpty()
   @IsNumber()
   @Min(1)
-  @Transform(({ value }) => parseInt(value))
+  @Transform(({ value }) => (value === undefined || value === null || value === '' ? value : parseInt(value)))
   año_publicacion: number;
 
   @ApiProperty({ 
@@ -55,7 +55,7 @@ export class CreateBookDto {
   @IsNotEmpty()
   @IsNumber()
   @Min(0)
-  @Transform(({ value }) => parseInt(value))
+  @Transform(({ value }) => (value === undefined || value === null || value === '' ? value : parseInt(value)))
   ejemplares_disponibles: number;
 
   @ApiProperty({ 
@@ -91,7 +91,7 @@ export class CreateBookDto {
   @IsNotEmpty()
   @IsNumber()
   @Min(1)
-  @Transform(({ value }) => parseInt(value))
+  @Transform(({ value }) => (value === undefined || value === null || value === '' ? value : parseInt(value)))
   numero_paginas: number;
 
   @ApiProperty({ 
@@ -101,8 +101,9 @@ export class CreateBookDto {
   @IsNotEmpty()
   @IsBoolean()
   @Transform(({ value }) => {
+    if (value === undefined || value === null || value === '') return value;
     if (typeof value === 'string') {
-      return value.toLowerCase() === 'true';
+      return ['true', '1', 'si', 'sí'].includes(value.toLowerCase());
     }
     return Boolean(value);
   })
